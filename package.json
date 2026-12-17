@@ -1,0 +1,41 @@
+{
+  "name": "@raiton/trust",
+  "version": "0.0.1",
+  "description": "Digital trust for the Raiton framework: KYC/KYB, AML, identity proofing, verifiable credentials, e-signature, timestamping and wallet.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protorians/raiton-trust.git"
+  },
+  "homepage": "https://github.com/protorians/raiton-trust#readme",
+  "bugs": {
+    "url": "https://github.com/protorians/raiton-trust/issues"
+  },
+  "type": "module",
+  "main": "./source/index.ts",
+  "types": "./source/index.ts",
+  "exports": {
+    ".": "./source/index.ts"
+  },
+  "files": [
+    "source",
+    "README.md",
+    "README.fr.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "bun test tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "raiton": "^6.22.0-beta.48",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "raiton": "^6.22.0-beta.48"
+  }
+}
