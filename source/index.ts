@@ -1,7 +1,36 @@
 /**
  * Public barrel for `@raiton/trust`.
- *
- * The package is at its initialization stage. Capabilities are added
- * incrementally from the foundation specification and re-exported here.
  */
 export const PACKAGE_NAME = "@raiton/trust"
+export const PACKAGE_VERSION = "0.1.0-beta.1"
+
+export * from "./types.ts"
+export * from "./errors.ts"
+export * from "./config.ts"
+export * from "./kernel.ts"
+export * from "./plugin.ts"
+export * from "./events.ts"
+export * from "./adapters/memory.ts"
+export * from "./services/shared.ts"
+export * from "./services/kyc.ts"
+export * from "./services/kyb.ts"
+export * from "./services/aml.ts"
+export * from "./services/identity-proofing.ts"
+export * from "./services/credentials.ts"
+export * from "./services/e-signature.ts"
+export * from "./services/timestamping.ts"
+export * from "./services/personhood.ts"
+export * from "./services/wallet.ts"
+export * from "./cqrs/contracts.ts"
+export * from "./cqrs/handlers.ts"
+export * from "./http/contracts.ts"
+export * from "./controllers/trust.controller.ts"
+export * from "./jobs.ts"
+export * from "./mcp/server.ts"
+export * from "./agents/tools.ts"
+export * from "./studio/resources.ts"
+export * from "./graphql/resolvers.ts"
+export * from "./persistence/model.ts"
+export * from "./persistence/generator.ts"
+export * from "./cli/service.ts"
+export * from "./decorators.ts"

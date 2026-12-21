@@ -1,0 +1,695 @@
+{
+  "http": {
+    "health": {
+      "method": "GET",
+      "path": "/trust/health"
+    },
+    "capabilities": {
+      "method": "GET",
+      "path": "/trust/capabilities"
+    },
+    "createIdentity": {
+      "method": "POST",
+      "path": "/trust/identity-verifications"
+    },
+    "listIdentities": {
+      "method": "GET",
+      "path": "/trust/identity-verifications"
+    },
+    "getIdentity": {
+      "method": "GET",
+      "path": "/trust/identity-verifications/:id"
+    },
+    "submitIdentityDocuments": {
+      "method": "POST",
+      "path": "/trust/identity-verifications/:id/documents"
+    },
+    "decideIdentity": {
+      "method": "POST",
+      "path": "/trust/identity-verifications/:id/decide"
+    },
+    "identityEvidence": {
+      "method": "GET",
+      "path": "/trust/identity-verifications/:id/evidence"
+    },
+    "createBusiness": {
+      "method": "POST",
+      "path": "/trust/business-verifications"
+    },
+    "listBusinesses": {
+      "method": "GET",
+      "path": "/trust/business-verifications"
+    },
+    "getBusiness": {
+      "method": "GET",
+      "path": "/trust/business-verifications/:id"
+    },
+    "verifyBusinessRegistry": {
+      "method": "POST",
+      "path": "/trust/business-verifications/:id/registry"
+    },
+    "updateBeneficialOwners": {
+      "method": "POST",
+      "path": "/trust/business-verifications/:id/owners"
+    },
+    "setBusinessRepresentation": {
+      "method": "POST",
+      "path": "/trust/business-verifications/:id/representation"
+    },
+    "decideBusiness": {
+      "method": "POST",
+      "path": "/trust/business-verifications/:id/decide"
+    },
+    "screenSubject": {
+      "method": "POST",
+      "path": "/trust/screenings"
+    },
+    "listScreenings": {
+      "method": "GET",
+      "path": "/trust/screenings"
+    },
+    "getScreening": {
+      "method": "GET",
+      "path": "/trust/screenings/:id"
+    },
+    "reviewScreening": {
+      "method": "POST",
+      "path": "/trust/screenings/:id/review"
+    },
+    "verifyIdentityProofing": {
+      "method": "POST",
+      "path": "/trust/identity-proofings"
+    },
+    "listIdentityProofings": {
+      "method": "GET",
+      "path": "/trust/identity-proofings"
+    },
+    "issueCredential": {
+      "method": "POST",
+      "path": "/trust/credentials"
+    },
+    "listCredentials": {
+      "method": "GET",
+      "path": "/trust/credentials"
+    },
+    "getCredential": {
+      "method": "GET",
+      "path": "/trust/credentials/:id"
+    },
+    "verifyCredential": {
+      "method": "POST",
+      "path": "/trust/credentials/:id/verify"
+    },
+    "revokeCredential": {
+      "method": "POST",
+      "path": "/trust/credentials/:id/revoke"
+    },
+    "presentCredential": {
+      "method": "POST",
+      "path": "/trust/credentials/:id/present"
+    },
+    "listPresentations": {
+      "method": "GET",
+      "path": "/trust/presentations"
+    },
+    "getPresentation": {
+      "method": "GET",
+      "path": "/trust/presentations/:id"
+    },
+    "verifyPresentation": {
+      "method": "POST",
+      "path": "/trust/presentations/:id/verify"
+    },
+    "requestSignature": {
+      "method": "POST",
+      "path": "/trust/signature-requests"
+    },
+    "listSignatureRequests": {
+      "method": "GET",
+      "path": "/trust/signature-requests"
+    },
+    "getSignatureRequest": {
+      "method": "GET",
+      "path": "/trust/signature-requests/:id"
+    },
+    "signSignature": {
+      "method": "POST",
+      "path": "/trust/signature-requests/:id/sign"
+    },
+    "completeSignature": {
+      "method": "POST",
+      "path": "/trust/signature-requests/:id/complete"
+    },
+    "declineSignature": {
+      "method": "POST",
+      "path": "/trust/signature-requests/:id/decline"
+    },
+    "cancelSignature": {
+      "method": "POST",
+      "path": "/trust/signature-requests/:id/cancel"
+    },
+    "verifySignature": {
+      "method": "POST",
+      "path": "/trust/signature-requests/:id/verify"
+    },
+    "signatureDossier": {
+      "method": "GET",
+      "path": "/trust/signature-requests/:id/dossier"
+    },
+    "issueTimestamp": {
+      "method": "POST",
+      "path": "/trust/timestamps"
+    },
+    "listTimestamps": {
+      "method": "GET",
+      "path": "/trust/timestamps"
+    },
+    "getTimestamp": {
+      "method": "GET",
+      "path": "/trust/timestamps/:id"
+    },
+    "verifyTimestamp": {
+      "method": "POST",
+      "path": "/trust/timestamps/verify"
+    },
+    "proofOfExistence": {
+      "method": "GET",
+      "path": "/trust/timestamps/existence"
+    },
+    "createPersonhoodChallenge": {
+      "method": "POST",
+      "path": "/trust/personhood/challenges"
+    },
+    "issuePersonhoodProof": {
+      "method": "POST",
+      "path": "/trust/personhood/proofs"
+    },
+    "verifyPersonhoodProof": {
+      "method": "POST",
+      "path": "/trust/personhood/verify"
+    },
+    "listPersonhoodProofs": {
+      "method": "GET",
+      "path": "/trust/personhood/proofs"
+    },
+    "createWallet": {
+      "method": "POST",
+      "path": "/trust/wallets"
+    },
+    "listWallets": {
+      "method": "GET",
+      "path": "/trust/wallets"
+    },
+    "getWallet": {
+      "method": "GET",
+      "path": "/trust/wallets/:id"
+    },
+    "addWalletCredential": {
+      "method": "POST",
+      "path": "/trust/wallets/:id/credentials"
+    },
+    "presentFromWallet": {
+      "method": "POST",
+      "path": "/trust/wallets/:id/present"
+    },
+    "verifyWalletPresentation": {
+      "method": "POST",
+      "path": "/trust/wallets/:id/verify"
+    },
+    "revokeWalletCredential": {
+      "method": "POST",
+      "path": "/trust/wallets/:id/credentials/:credentialId/revoke"
+    },
+    "revokeWallet": {
+      "method": "POST",
+      "path": "/trust/wallets/:id/revoke"
+    }
+  },
+  "cqrs": [
+    {
+      "name": "trust.aml.evidence",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.aml.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.aml.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.aml.review",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.aml.screen",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.business.create",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.business.decide",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.business.evidence",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.business.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.business.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.business.owners.update",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.business.registry.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.business.representation.set",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.capabilities",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.issue",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.present",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.presentation.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.revoke",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.health",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.identity-proofing.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.identity-proofing.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.identity-proofing.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.create",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.decide",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.documents.submit",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.evidence",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.personhood.challenge.create",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.personhood.issue",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.personhood.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.personhood.revoke",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.personhood.verify",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.presentation.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.presentation.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.revocation.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.cancel",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.complete",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.decline",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.dossier",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.envelope",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.request",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.sign",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.timestamp.existence",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.timestamp.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.timestamp.issue",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.timestamp.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.timestamp.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.create",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.credential.add",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.credential.revoke",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.present",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.revoke",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.verify",
+      "kind": "command",
+      "version": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "trust.audit.recorded",
+      "version": 1
+    },
+    {
+      "name": "trust.business.verification.created",
+      "version": 1
+    },
+    {
+      "name": "trust.business.verification.decided",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.issued",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.presented",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.revoked",
+      "version": 1
+    },
+    {
+      "name": "trust.credential.verified",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.proofing.completed",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.verification.created",
+      "version": 1
+    },
+    {
+      "name": "trust.identity.verification.decided",
+      "version": 1
+    },
+    {
+      "name": "trust.installation.completed",
+      "version": 1
+    },
+    {
+      "name": "trust.personhood.issued",
+      "version": 1
+    },
+    {
+      "name": "trust.screening.completed",
+      "version": 1
+    },
+    {
+      "name": "trust.screening.reviewed",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.cancelled",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.completed",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.declined",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.requested",
+      "version": 1
+    },
+    {
+      "name": "trust.signature.signed",
+      "version": 1
+    },
+    {
+      "name": "trust.started",
+      "version": 1
+    },
+    {
+      "name": "trust.timestamp.issued",
+      "version": 1
+    },
+    {
+      "name": "trust.wallet.created",
+      "version": 1
+    }
+  ],
+  "agents": [
+    {
+      "name": "trust.verify",
+      "scopes": [
+        "trust:verify"
+      ]
+    },
+    {
+      "name": "trust.issue",
+      "scopes": [
+        "trust:issue"
+      ]
+    },
+    {
+      "name": "trust.present",
+      "scopes": [
+        "trust:present"
+      ]
+    },
+    {
+      "name": "trust.revoke",
+      "scopes": [
+        "trust:revoke"
+      ]
+    }
+  ],
+  "mcp": [
+    {
+      "name": "trust.verify",
+      "scopes": [
+        "trust:verify"
+      ]
+    },
+    {
+      "name": "trust.issue",
+      "scopes": [
+        "trust:issue"
+      ]
+    },
+    {
+      "name": "trust.present",
+      "scopes": [
+        "trust:present"
+      ]
+    },
+    {
+      "name": "trust.revoke",
+      "scopes": [
+        "trust:revoke"
+      ]
+    }
+  ],
+  "studio": [
+    "trust-health",
+    "identity-verifications",
+    "business-verifications",
+    "screenings",
+    "identity-proofings",
+    "credentials",
+    "presentations",
+    "signature-requests",
+    "timestamps",
+    "personhood-proofs",
+    "wallets"
+  ]
+}

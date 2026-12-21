@@ -1,0 +1,80 @@
+# @raiton/trust
+
+Digital trust Bolt for Raiton: KYC/KYB, AML screening, identity proofing, verifiable credentials
+(W3C VC, SD-JWT, mDL), e-signature (eIDAS simple/advanced/qualified), RFC 3161-style timestamping,
+proof of personhood and server-side wallets.
+
+## Capabilities (foundation implicit)
+
+- foundation (001): kernel, config, adapter, plugin, health, CLI
+- kyc (002): KYC request, consent, documents, liveness, decision/review, evidence
+- kyb (003, requires kyc): registry check, beneficial owners, representation, decision
+- aml (004, requires kyc): sanctions/PEP/watchlist screening, deterministic scoring, false-positive review
+- identity-proofing (005, requires kyc): documents + liveness + biometrics -> low/substantial/high
+- verifiable-credentials (006): issue/present selective/verify/revoke, W3C VC, SD-JWT, mDL
+- e-signature (007): ordered signers, certificates, hashes, timestamps, evidence dossier
+- timestamping (008): hash timestamp token, verification, proof of existence
+- proof-of-personhood (009, requires identity-proofing): opaque subject hash uniqueness, anti-bot challenge
+- wallet (010, requires verifiable-credentials): key references only, credential refs, present/verify/revoke
+
+Aliases and numeric codes are accepted by `resolveCapabilities`. Missing dependencies and unknown
+capabilities throw `TRUST_CAPABILITY_DEPENDENCY` / `TRUST_CAPABILITY_UNKNOWN`.
+
+## Key API
+
+```ts
+import {createTrustKernel, MemoryTrustAdapter, TrustRuntime} from "@raiton/trust"
+
+const kernel = createTrustKernel({capabilities: ["foundation", "kyc", "verifiable-credentials"]}, {
+  adapter: new MemoryTrustAdapter(),
+  validateSecrets: false,
+})
+TrustRuntime.use(kernel)
+```
+
+Kernel services: `kyc`, `kyb`, `aml`, `identityProofing`, `verifiableCredentials`, `eSignature`,
+`timestamping`, `personhood`, `wallet`. Helpers: `kernel.sign/verify`, `kernel.recordAudit`,
+`kernel.publish`, `kernel.scopedFind`, `kernel.tenantOf`, `kernel.health`.
+
+## Surfaces
+
+- REST: `TrustController` at `/trust`, public `/trust/health`, guarded routes with `trust:*` scopes.
+- CQRS: contracts in `@raiton/trust/contracts`, handlers in `@raiton/trust`.
+- MCP: `TrustMcpServer` tools `trust.verify` (trust:verify), `trust.issue` (trust:issue),
+  `trust.present` (trust:present), `trust.revoke` (trust:revoke).
+- Agents: `TRUST_AGENT_TOOLS` via `defineTool`.
+- GraphQL: `TrustGraphQLResolver` (optional).
+- Studio: `TRUST_STUDIO_RESOURCES`.
+- CLI: `raiton trust init|verify|issue|wallet|doctor|capabilities|generate`; JSON output with `--json`;
+  exit codes 0 success, 1 domain/check failure, 2 config/service error.
+
+## Configuration
+
+`raiton-trust.config.json` or `trust.module` from `raiton.config.*`.
+
+Secrets env defaults: `TRUST_SIGNING_KEY`, `TRUST_ENCRYPTION_KEY`. Plugin fails closed when
+`trust.enabled` is true and secrets are missing. `validateSecrets: false` is only for tests/demos;
+HMAC signing is a deterministic fallback, bind vault hook in production.
+
+## Hooks (all optional, never imported statically)
+
+- vault: sign/verify/encrypt/decrypt/revoke
+- compliance: evidence(entry)
+- notify: send({channel, recipient, template, data, tenantId})
+- workflow: startReview({resourceType, resourceId, reason, tenantId, actorId})
+- aml: screen({subject, lists, tenantId}) -> matches | null
+- timestamping: issue({hash, authority, issuedAt, policyOid}), verify({token, hash})
+
+## Persistence
+
+`TrustAdapter` has repositories: identityVerifications, businessVerifications, screeningResults,
+identityProofings, credentials, presentations, signatureRequests, signatureEnvelopes, timestamps,
+personhoodChallenges, personhoodProofs, wallets, revocations, audits + `transaction(fn)`.
+`raiton trust generate --orm <prisma|drizzle|typeorm|kysely|sequelize|generic> --dialect <postgres|mysql|sqlite>`
+writes migration fragments and adapter skeleton. Pending migrations are reported, never auto-applied.
+
+## Errors and safety
+
+Stable `TRUST_*` codes (see docs/errors.md), French default messages, `details.hint`, `docsUrl`.
+Multi-tenant: absent tenant -> `TRUST_TENANT_REQUIRED`; foreign/absent record -> same not-found code.
+No secret, raw private key, biometric payload or unmasked document number in events/audits/logs.
