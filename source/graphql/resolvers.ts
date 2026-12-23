@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {TrustRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/trust.controller.ts"
 import {TRUST_ERRORS, TrustError} from "../errors.ts"
@@ -26,6 +27,7 @@ function ctxOf(context: any, principal: AuthPrincipal | null) {
  * Optional GraphQL surface. Every field delegates to the same service and
  * guards as REST and MCP, without duplicating business rules or tenant filters.
  */
+@Hookable()
 @Resolver("TrustQuery")
 @Authenticate("jwt")
 export class TrustGraphQLResolver {

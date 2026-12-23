@@ -5,8 +5,8 @@
 > KYC/KYB, AML, preuve d'identité, verifiable credentials, e-signature, horodatage RFC 3161, preuve de personhood et wallet pour le framework Raiton.
 
 **Famille** : Trust, Crypto & Compliance  
-**Framework cible** : Raiton `6.22.0-beta.48`  
-**Version du paquet** : `0.1.0-beta.1`
+**Framework cible** : Raiton `6.23.2-beta.51`  
+**Version du paquet** : `0.1.0-beta.2`
 
 ## Rôle
 
@@ -34,7 +34,7 @@ Le paquet est **agnostique de l'ORM** : la persistance passe exclusivement par l
 ## Prérequis
 
 - Bun `>=1.4.0`
-- `raiton` `^6.22.0-beta.48`
+- `raiton` `^6.23.2-beta.51`
 - Hooks optionnels (déclarés en peer dependencies optionnelles, jamais importés statiquement) : `@raiton/vault`, `@raiton/auth`, `@raiton/storage`, `@raiton/notify`, `@raiton/compliance`, `@raiton/workflow`, `@raiton/studio`, `@raiton/agents`, `@raiton/ai`.
 
 ## Démarrage rapide

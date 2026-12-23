@@ -150,7 +150,7 @@ describe("configuration and capabilities", () => {
     const health = await kernel.health()
     expect(health.status).toBe("healthy")
     expect(health.adapter).toBe("memory")
-    expect(health.adapterVersion).toBe("0.1.0-beta.1")
+    expect(health.adapterVersion).toBe("0.1.0-beta.2")
     expect(health.capabilities).toEqual([...ALL_CAPABILITIES])
     expect(health.checks.every(check => check.status !== "fail")).toBe(true)
     const missing = await trustHealth(null)

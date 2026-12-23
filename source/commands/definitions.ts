@@ -66,7 +66,7 @@ export abstract class TrustDomainCommand extends RaitonCommand {
 export class InitCommand extends TrustDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/trust dans une application Raiton"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -91,7 +91,7 @@ export class InitCommand extends TrustDomainCommand {
 export class VerifyCommand extends TrustDomainCommand {
   readonly name = "verify"
   readonly description = "Lancer ou vérifier une demande d'identité, une credential ou un horodatage"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -128,7 +128,7 @@ export class VerifyCommand extends TrustDomainCommand {
 export class IssueCommand extends TrustDomainCommand {
   readonly name = "issue"
   readonly description = "Émettre une verifiable credential ou une demande de signature"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -166,7 +166,7 @@ export class IssueCommand extends TrustDomainCommand {
 export class WalletCommand extends TrustDomainCommand {
   readonly name = "wallet"
   readonly description = "Gérer les wallets et les présentations"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -200,7 +200,7 @@ export class WalletCommand extends TrustDomainCommand {
 export class DoctorCommand extends TrustDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique les fournisseurs, certificats, secrets et migrations"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -217,7 +217,7 @@ export class DoctorCommand extends TrustDomainCommand {
 export class CapabilitiesCommand extends TrustDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités et leur état d'activation"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -232,7 +232,7 @@ export class CapabilitiesCommand extends TrustDomainCommand {
 export class GenerateCommand extends TrustDomainCommand {
   readonly name = "generate"
   readonly description = "Génère les artefacts de persistance ORM-agnostiques"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent
@@ -255,7 +255,7 @@ const DOMAIN_COMMANDS = [InitCommand, VerifyCommand, IssueCommand, WalletCommand
 export default class TrustCommand extends TrustDomainCommand {
   readonly name = "trust"
   readonly description = "Confiance numérique (@raiton/trust)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const trust = this.trustParent

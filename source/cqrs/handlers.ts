@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {TrustRuntime, type TrustKernel} from "../kernel.ts"
 import {CAPABILITY_DEFINITIONS, type TrustOperationContext} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -18,6 +19,7 @@ function ctxOf(payload: Record<string, any>): TrustOperationContext {
 
 // --- Foundation ------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.TrustHealthQuery)
 export class TrustHealthHandler {
   async handle(message: any) {
@@ -25,6 +27,7 @@ export class TrustHealthHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.TrustCapabilitiesQuery)
 export class TrustCapabilitiesHandler {
   async handle() {
@@ -38,6 +41,7 @@ export class TrustCapabilitiesHandler {
 
 // --- KYC -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreateIdentityVerificationCommand)
 export class CreateIdentityVerificationHandler {
   async handle(message: any) {
@@ -56,6 +60,7 @@ export class CreateIdentityVerificationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SubmitIdentityDocumentsCommand)
 export class SubmitIdentityDocumentsHandler {
   async handle(message: any) {
@@ -68,6 +73,7 @@ export class SubmitIdentityDocumentsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DecideIdentityVerificationCommand)
 export class DecideIdentityVerificationHandler {
   async handle(message: any) {
@@ -82,6 +88,7 @@ export class DecideIdentityVerificationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetIdentityVerificationQuery)
 export class GetIdentityVerificationHandler {
   async handle(message: any) {
@@ -89,6 +96,7 @@ export class GetIdentityVerificationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListIdentityVerificationsQuery)
 export class ListIdentityVerificationsHandler {
   async handle(message: any) {
@@ -101,6 +109,7 @@ export class ListIdentityVerificationsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.IdentityEvidenceQuery)
 export class IdentityEvidenceHandler {
   async handle(message: any) {
@@ -110,6 +119,7 @@ export class IdentityEvidenceHandler {
 
 // --- KYB -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreateBusinessVerificationCommand)
 export class CreateBusinessVerificationHandler {
   async handle(message: any) {
@@ -128,6 +138,7 @@ export class CreateBusinessVerificationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyBusinessRegistryCommand)
 export class VerifyBusinessRegistryHandler {
   async handle(message: any) {
@@ -137,6 +148,7 @@ export class VerifyBusinessRegistryHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateBeneficialOwnersCommand)
 export class UpdateBeneficialOwnersHandler {
   async handle(message: any) {
@@ -145,6 +157,7 @@ export class UpdateBeneficialOwnersHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SetBusinessRepresentationCommand)
 export class SetBusinessRepresentationHandler {
   async handle(message: any) {
@@ -156,6 +169,7 @@ export class SetBusinessRepresentationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DecideBusinessVerificationCommand)
 export class DecideBusinessVerificationHandler {
   async handle(message: any) {
@@ -170,6 +184,7 @@ export class DecideBusinessVerificationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetBusinessVerificationQuery)
 export class GetBusinessVerificationHandler {
   async handle(message: any) {
@@ -177,6 +192,7 @@ export class GetBusinessVerificationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListBusinessVerificationsQuery)
 export class ListBusinessVerificationsHandler {
   async handle(message: any) {
@@ -188,6 +204,7 @@ export class ListBusinessVerificationsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.BusinessEvidenceQuery)
 export class BusinessEvidenceHandler {
   async handle(message: any) {
@@ -197,6 +214,7 @@ export class BusinessEvidenceHandler {
 
 // --- AML -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.ScreenSubjectCommand)
 export class ScreenSubjectHandler {
   async handle(message: any) {
@@ -211,6 +229,7 @@ export class ScreenSubjectHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReviewScreeningCommand)
 export class ReviewScreeningHandler {
   async handle(message: any) {
@@ -219,6 +238,7 @@ export class ReviewScreeningHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetScreeningQuery)
 export class GetScreeningHandler {
   async handle(message: any) {
@@ -226,6 +246,7 @@ export class GetScreeningHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListScreeningsQuery)
 export class ListScreeningsHandler {
   async handle(message: any) {
@@ -237,6 +258,7 @@ export class ListScreeningsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ScreeningEvidenceQuery)
 export class ScreeningEvidenceHandler {
   async handle(message: any) {
@@ -246,6 +268,7 @@ export class ScreeningEvidenceHandler {
 
 // --- Identity proofing -----------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.VerifyIdentityProofingCommand)
 export class VerifyIdentityProofingHandler {
   async handle(message: any) {
@@ -262,6 +285,7 @@ export class VerifyIdentityProofingHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetIdentityProofingQuery)
 export class GetIdentityProofingHandler {
   async handle(message: any) {
@@ -269,6 +293,7 @@ export class GetIdentityProofingHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListIdentityProofingsQuery)
 export class ListIdentityProofingsHandler {
   async handle(message: any) {
@@ -282,6 +307,7 @@ export class ListIdentityProofingsHandler {
 
 // --- Verifiable credentials ------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.IssueCredentialCommand)
 export class IssueCredentialHandler {
   async handle(message: any) {
@@ -300,6 +326,7 @@ export class IssueCredentialHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PresentCredentialCommand)
 export class PresentCredentialHandler {
   async handle(message: any) {
@@ -314,6 +341,7 @@ export class PresentCredentialHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyCredentialCommand)
 export class VerifyCredentialHandler {
   async handle(message: any) {
@@ -321,6 +349,7 @@ export class VerifyCredentialHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyPresentationCommand)
 export class VerifyPresentationHandler {
   async handle(message: any) {
@@ -333,6 +362,7 @@ export class VerifyPresentationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeCredentialCommand)
 export class RevokeCredentialHandler {
   async handle(message: any) {
@@ -341,6 +371,7 @@ export class RevokeCredentialHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetCredentialQuery)
 export class GetCredentialHandler {
   async handle(message: any) {
@@ -348,6 +379,7 @@ export class GetCredentialHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListCredentialsQuery)
 export class ListCredentialsHandler {
   async handle(message: any) {
@@ -361,6 +393,7 @@ export class ListCredentialsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetPresentationQuery)
 export class GetPresentationHandler {
   async handle(message: any) {
@@ -368,6 +401,7 @@ export class GetPresentationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListPresentationsQuery)
 export class ListPresentationsHandler {
   async handle(message: any) {
@@ -379,6 +413,7 @@ export class ListPresentationsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListRevocationsQuery)
 export class ListRevocationsHandler {
   async handle(message: any) {
@@ -392,6 +427,7 @@ export class ListRevocationsHandler {
 
 // --- E-signature -----------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.RequestSignatureCommand)
 export class RequestSignatureHandler {
   async handle(message: any) {
@@ -409,6 +445,7 @@ export class RequestSignatureHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SignSignatureCommand)
 export class SignSignatureHandler {
   async handle(message: any) {
@@ -424,6 +461,7 @@ export class SignSignatureHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CompleteSignatureCommand)
 export class CompleteSignatureHandler {
   async handle(message: any) {
@@ -431,6 +469,7 @@ export class CompleteSignatureHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeclineSignatureCommand)
 export class DeclineSignatureHandler {
   async handle(message: any) {
@@ -444,6 +483,7 @@ export class DeclineSignatureHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CancelSignatureCommand)
 export class CancelSignatureHandler {
   async handle(message: any) {
@@ -452,6 +492,7 @@ export class CancelSignatureHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifySignatureRequestCommand)
 export class VerifySignatureRequestHandler {
   async handle(message: any) {
@@ -459,6 +500,7 @@ export class VerifySignatureRequestHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetSignatureRequestQuery)
 export class GetSignatureRequestHandler {
   async handle(message: any) {
@@ -466,6 +508,7 @@ export class GetSignatureRequestHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSignatureRequestsQuery)
 export class ListSignatureRequestsHandler {
   async handle(message: any) {
@@ -477,6 +520,7 @@ export class ListSignatureRequestsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.SignatureDossierQuery)
 export class SignatureDossierHandler {
   async handle(message: any) {
@@ -484,6 +528,7 @@ export class SignatureDossierHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.SignatureEnvelopeQuery)
 export class SignatureEnvelopeHandler {
   async handle(message: any) {
@@ -493,6 +538,7 @@ export class SignatureEnvelopeHandler {
 
 // --- Timestamping ----------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.IssueTimestampCommand)
 export class IssueTimestampHandler {
   async handle(message: any) {
@@ -509,6 +555,7 @@ export class IssueTimestampHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyTimestampCommand)
 export class VerifyTimestampHandler {
   async handle(message: any) {
@@ -521,6 +568,7 @@ export class VerifyTimestampHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetTimestampQuery)
 export class GetTimestampHandler {
   async handle(message: any) {
@@ -528,6 +576,7 @@ export class GetTimestampHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListTimestampsQuery)
 export class ListTimestampsHandler {
   async handle(message: any) {
@@ -536,6 +585,7 @@ export class ListTimestampsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ProofOfExistenceQuery)
 export class ProofOfExistenceHandler {
   async handle(message: any) {
@@ -545,6 +595,7 @@ export class ProofOfExistenceHandler {
 
 // --- Proof of personhood ---------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreatePersonhoodChallengeCommand)
 export class CreatePersonhoodChallengeHandler {
   async handle(message: any) {
@@ -556,6 +607,7 @@ export class CreatePersonhoodChallengeHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.IssuePersonhoodProofCommand)
 export class IssuePersonhoodProofHandler {
   async handle(message: any) {
@@ -573,6 +625,7 @@ export class IssuePersonhoodProofHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.VerifyPersonhoodProofQuery)
 export class VerifyPersonhoodProofHandler {
   async handle(message: any) {
@@ -584,6 +637,7 @@ export class VerifyPersonhoodProofHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokePersonhoodProofCommand)
 export class RevokePersonhoodProofHandler {
   async handle(message: any) {
@@ -592,6 +646,7 @@ export class RevokePersonhoodProofHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListPersonhoodProofsQuery)
 export class ListPersonhoodProofsHandler {
   async handle(message: any) {
@@ -602,6 +657,7 @@ export class ListPersonhoodProofsHandler {
 
 // --- Wallet ----------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CreateWalletCommand)
 export class CreateWalletHandler {
   async handle(message: any) {
@@ -616,6 +672,7 @@ export class CreateWalletHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AddWalletCredentialCommand)
 export class AddWalletCredentialHandler {
   async handle(message: any) {
@@ -627,6 +684,7 @@ export class AddWalletCredentialHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PresentFromWalletCommand)
 export class PresentFromWalletHandler {
   async handle(message: any) {
@@ -640,6 +698,7 @@ export class PresentFromWalletHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyWalletPresentationCommand)
 export class VerifyWalletPresentationHandler {
   async handle(message: any) {
@@ -652,6 +711,7 @@ export class VerifyWalletPresentationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeWalletCredentialCommand)
 export class RevokeWalletCredentialHandler {
   async handle(message: any) {
@@ -660,6 +720,7 @@ export class RevokeWalletCredentialHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeWalletCommand)
 export class RevokeWalletHandler {
   async handle(message: any) {
@@ -671,6 +732,7 @@ export class RevokeWalletHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetWalletQuery)
 export class GetWalletHandler {
   async handle(message: any) {
@@ -678,6 +740,7 @@ export class GetWalletHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListWalletsQuery)
 export class ListWalletsHandler {
   async handle(message: any) {

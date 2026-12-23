@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import type {CapabilityId, TrustModuleConfig} from "./types.ts"
@@ -128,6 +128,7 @@ export function planTrustJobs(config: Pick<TrustModuleConfig, "capabilities">): 
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-trust-maintenance"})
 export class TrustMaintenanceScheduler {
   @Every("1h", {name: "trust:maintenance"})
@@ -159,6 +160,7 @@ function ProcessCompat(name: string) {
   }
 }
 
+@Hookable()
 @Processor("trust", {concurrency: 5, timeoutMs: 30_000})
 export class TrustJobProcessor {
   @ProcessCompat("signature-remind")

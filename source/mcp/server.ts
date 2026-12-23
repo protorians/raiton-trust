@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {TrustRuntime} from "../kernel.ts"
 import {TRUST_ERRORS, TrustError} from "../errors.ts"
 import type {TrustOperationContext} from "../types.ts"
@@ -27,9 +27,10 @@ function extractId(id: string | undefined, payload: any): string | undefined {
  * as REST, GraphQL and the CLI. Scopes, audit and rate limiting are enforced by
  * the Raiton runtime before the method runs.
  */
+@Hookable()
 @McpServer({
   name: "trust",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   description: "Confiance numérique : KYC/KYB, AML, preuves d'identité, credentials vérifiables, e-signature, horodatage, personhood et wallet.",
   path: "/mcp/trust",
   rateLimitPerMinute: 60,

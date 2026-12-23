@@ -69,7 +69,7 @@ describe("trust CLI", () => {
     const doctor = await service.doctor({json: true})
     expect(doctor.code).toBe(0)
     expect((doctor.data as any).status).toBe("healthy")
-    expect((doctor.data as any).adapterVersion).toBe("0.1.0-beta.1")
+    expect((doctor.data as any).adapterVersion).toBe("0.1.0-beta.2")
     expect((doctor.data as any).pendingMigrations).toEqual([])
     const capabilities = await service.capabilities({json: true})
     expect(capabilities.code).toBe(0)
